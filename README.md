@@ -1,11 +1,12 @@
-# Duebird Web（`https://duebird.pages.dev/`）
+# Duebird Web（`https://duebird.radarhk.app/`）
 
 香港大專生功課 Deadline 與 Lecture Notes 助手 — 支援 27 間院校，免登入即用，所有資料只儲存喺用戶本機瀏覽器。
 
-- **暫用獨立公開網址（Cloudflare Pages）**：`https://duebird.pages.dev/`（待綁定獨立免費網域，已同 `radarhk.app` 完全分開）
-- **GitHub 備份鏡像**：`https://github.com/Itckt/duebird-web`
+- **主要公開網址**：`https://duebird.radarhk.app/`（透過 `radarhk.app` Name.com `CNAME` 免費綁定，全站 HTTPS）
+- **GitHub 專案**：`https://github.com/Itckt/duebird-web`
 
 ## 結構（零後端純靜態網站）
+- `CNAME` — 綁定免費自訂子網域 `duebird.radarhk.app`
 - `index.html` — 主頁面（含嚴格 CSP、`no-referrer` 與 Open Graph 分享預覽標籤）
 - `style.css` — 介面樣式（含 IG / Threads 內置瀏覽器提示條樣式）
 - `app.js` — 主應用程式（已打包版本）
@@ -16,3 +17,8 @@
 - `pdf.min.mjs` / `pdf.worker.min.mjs` — 自託管 PDF 處理引擎
 - `font.woff2` — 自託管字體
 - `.nojekyll` — 確保 GitHub Pages 原樣發佈所有靜態資源
+
+## 更新部署流程
+1. 修改檔案後（如更新靜態資源記得順手改 `offline.js` 嘅 `cacheName` 版本尾綴）。
+2. `git add -A && git commit -m "Update Duebird Web" && git push`
+3. GitHub Pages 會自動於約 30–60 秒內更新 `https://duebird.radarhk.app/`。
