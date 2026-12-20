@@ -26,7 +26,7 @@
   function mountBanner() {
     if (!document.body || document.getElementById("inapp-banner")) return;
 
-    var banner = document.createElement("aside");
+    var banner = document.createElement("div");
     banner.id = "inapp-banner";
     banner.className = "inapp-banner";
     banner.setAttribute("role", "alert");
@@ -48,7 +48,8 @@
 
     var fallbackUrl = null;
     copyBtn.addEventListener("click", function () {
-      var cleanUrl = window.location.origin + window.location.pathname;
+      var hash = window.location.hash;
+      var cleanUrl = window.location.origin + window.location.pathname + (/^#share=[a-zA-Z0-9_-]{1,1780}$/.test(hash) ? hash : "");
       if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
         navigator.clipboard.writeText(cleanUrl).then(function () {
           copyBtn.textContent = "已複製！";

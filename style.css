@@ -526,10 +526,226 @@ dialog .schoolsList{height:clamp(190px,43dvh,350px)}
  .importTabs{gap:6px}
  .campusHeader select{flex:1 1 100%;max-width:100%}
 }
-.inapp-banner{position:sticky;top:0;z-index:9999;background:var(--yellow);color:var(--ink);border-bottom:1px solid var(--stroke);box-shadow:0 2px 10px rgba(25,47,44,.08);padding:10px 14px}
+
+/* Home, capture and sharing */
+.inapp-banner{width:100%;inset:auto;display:block;overflow:visible;position:sticky;top:0;z-index:9999;background:var(--yellow);color:var(--ink);border-bottom:1px solid var(--stroke);box-shadow:0 2px 10px rgba(25,47,44,.08);padding:10px 14px}
 .inapp-banner__inner{max-width:960px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 .inapp-banner__text{margin:0;flex:1 1 240px;font-size:13px;line-height:1.5;color:var(--ink);font-weight:600}
 .inapp-banner__actions{display:flex;align-items:center;gap:8px;flex:0 0 auto}
 .inapp-banner__btn{appearance:none;border:1px solid var(--stroke);background:#fff;color:var(--ink);border-radius:999px;padding:6px 12px;font-size:12.5px;font-weight:700;cursor:pointer;line-height:1.2;white-space:nowrap}
 .inapp-banner__btn--primary{background:var(--primary);border-color:var(--primary);color:#fff}
 .inapp-banner__url{flex:1 1 100%;font-size:12px;color:var(--primary);background:rgba(255,255,255,.85);border:1px solid var(--stroke);border-radius:8px;padding:5px 8px;user-select:all;word-break:break-all}
+
+/* The first screen stays focused on work due, even in a narrow window. */
+.previewDemo{margin-top:21px}
+.intro{gap:clamp(24px,5vh,45px)}
+.intro .bird{max-height:43%;width:91%}
+.introCopy p{line-height:1.75}
+.overview{border-radius:21px;overflow:hidden}
+.overview.withWork{background:white;box-shadow:0 1px 3px #152e2412}
+.withWork .focusCard{border-radius:0;padding:24px 28px;min-height:250px;background:linear-gradient(110deg,#dff3e7 0%,#daeee3 100%)}
+.withWork .bird{width:39%;max-width:294px}
+.withWork .heroInfo{width:67%}
+.withWork .eyebrow{flex-wrap:wrap;letter-spacing:.02em;gap:6px}
+.duePill{padding:4px 9px;border-radius:7px;font-size:12px;line-height:1.5;background:#fff9;color:var(--primary);letter-spacing:0;margin-left:5px}
+.duePill.urgent{background:#fff3dc;color:#913d0e}
+.withWork h2{margin:10px 0 8px;font-size:clamp(26px,2.14vw,34px)}
+.focusTitle{display:-webkit-box;font-size:inherit;line-height:1.3;letter-spacing:inherit;font-weight:inherit;color:inherit;border-radius:3px;overflow-wrap:anywhere;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.focusTitle:hover{color:#1b695b}
+.withWork p{max-width:390px;margin-bottom:15px;font-size:13px}
+.withWork .heroDeadline{font-size:14px;line-height:1.45;margin:0 0 8px;gap:5px 9px}
+.heroDeadline>span{max-width:100%}
+.withWork .actions{gap:8px 15px}
+.withWork .actions .primary{padding:8px 16px;min-height:41px}
+.digest{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:8px;align-items:center;border:1px solid var(--stroke);border-top:0;border-radius:0 0 21px 21px}
+.digest button{font-size:13px;color:#49655d;gap:9px;position:relative;min-height:51px}
+.digest button+button::before{content:"";position:absolute;height:26px;left:-1px;width:1px;background:#e6ece8}
+.digest button b{font-size:22px;line-height:1.4;color:var(--primary);font-variant-numeric:tabular-nums}
+.digest button svg{color:#6f8c84}
+.digest button:hover,.digest button[aria-pressed=true]{background:#edf6f0;color:var(--primary)}
+.digest button[aria-pressed=true] svg{transform:rotate(90deg)}
+.agenda .sectionTitle{margin-bottom:8px}
+.budgetPanel{background:#f5f8f5;padding:8px 10px 8px 15px;border-radius:12px;font-size:13px;color:#425d55;font-weight:650;margin:5px 0}
+.budgetPanel .spread{gap:6px 12px}
+.budgetPanel small{margin-top:4px;font-size:12px;font-weight:550}
+.timeChips{display:flex;align-items:center;gap:5px}
+.timeChips button{min-height:34px;background:white;border:1px solid #dde7df;padding:5px 10px;color:#48665f;font-size:12px;border-radius:8px}
+.timeChips button[aria-pressed=true]{background:var(--primary);border-color:var(--primary);color:white}
+.timeChips button:hover{box-shadow:0 0 0 1px #739e936b}
+.agenda .risk{margin:10px 0 2px;line-height:1.55;font-size:12.5px}
+.slot .allocation{display:flex;flex-direction:column;align-items:end;min-width:80px;max-width:34%;text-align:right;flex:none}
+.slot .allocation small{font-size:11.5px;line-height:1.4}
+.slot>span.allocation{color:var(--primary)}
+.slot .grow small{font-size:12px}
+.agenda .quiet{margin-top:13px}
+.scanPrivacy,.reviewTitle,.captureTools,.progress{display:flex;align-items:center;gap:7px;color:var(--muted)}
+.quick{display:flex;flex-direction:column;gap:15px}
+.captureBox{border:1.5px solid #b4cebf;border-radius:15px;overflow:hidden;background:#fafdfb;transition:box-shadow .15s}
+.captureBox:focus-within,.captureBox.drag{border-color:#378977;box-shadow:0 0 0 3px #317d5c16}
+.captureBox.drag{background:#e0f4e8}
+.captureBox textarea{resize:vertical;line-height:1.7;padding:15px 16px 8px;min-height:78px;font-size:15px;background:transparent;border:none;box-shadow:none}
+.captureBox textarea:focus-visible{box-shadow:none}
+.captureBox textarea::placeholder{color:#627a71;font-size:14px}
+.captureTools{justify-content:space-between;padding:6px 12px 12px;font-size:12px;flex-wrap:wrap}
+.photoButton{display:inline-flex;flex-direction:row;align-items:center;justify-content:center;font-size:13px;color:#15594f;gap:7px;padding:8px 12px;border:1px solid #c8dbcf;background:#fff;border-radius:10px}
+.photoButton:hover{background:#e4f6e9}
+.reviewTitle{justify-content:space-between;flex-wrap:wrap;color:var(--ink)}
+.reviewTitle b{font-size:14px}
+.scanPrivacy{align-items:flex-start;padding:0 3px;gap:8px}
+.scanPrivacy svg{margin-top:2px;color:var(--teal)}
+.scanPrivacy small{font-size:12px}
+.quick .addManual{color:var(--primary);font-size:13px;padding:15px 3px 0;border-radius:0;border-top:1px solid var(--stroke)}
+.addManual svg:last-child{margin-left:auto}
+.scanRow{display:flex;flex-direction:column;gap:11px}
+.scanRow+.scanRow{margin-top:20px;padding-top:20px;border-top:1px solid var(--stroke)}
+.scanRow .toggleLine{font-size:13px;align-items:flex-start;overflow-wrap:anywhere}
+.scanRow .toggleLine input{margin-top:2px}
+.scanRow.duplicate{background:#f5f8f5;padding:14px;border-radius:12px}
+.quickMain,.quickMinor{display:grid;grid-template-columns:minmax(0,1fr) minmax(219px,.85fr);gap:12px}
+.quickMinor{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr)}
+.scanRow small.soon{font-size:12px;line-height:1.6}
+.quick footer{margin-top:0;padding-bottom:10px}
+.progress svg{animation:rotateScan 1s linear infinite}
+@keyframes rotateScan{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:reduce){.progress svg{animation:none}}
+@media(min-width:831px) and (max-width:1080px){
+ .intro .bird{width:100%;max-height:38%}
+}
+@media(max-width:1200px){
+ .digest button{gap:6px}
+ .digest button b{font-size:20px}
+ .withWork .focusCard{padding:21px}
+ .withWork .bird{width:42%}
+ .budgetPanel{padding:9px}
+ .budgetPanel .spread{gap:6px}
+ .timeChips button{padding:5px 8px}
+}
+@media(max-width:830px){
+ .intro{padding:21px 23px;gap:12px}
+ .intro .bird{width:36%;max-height:100%}
+ .introCopy .previewDemo{min-height:38px;font-size:13px;margin-top:12px;padding:8px 12px}
+ .withWork .focusCard{padding:24px}
+ .budgetPanel{padding:9px 12px}
+ .timeChips button{padding:6px 13px}
+ .sample{gap:8px}
+ .sample span{display:none}
+}
+@media(max-width:640px){
+ .intro .bird{width:40%;max-width:177px}
+ .intro h1 br{display:block}
+ .intro{padding:17px 20px 19px;gap:11px}
+ .introCopy h1{font-size:21px;line-height:1.37}
+ .introCopy .previewDemo{margin-top:11px;gap:7px}
+ .schoolsList{height:max(219px,calc(100dvh - 449px))}
+ .mobileHead{margin-bottom:14px;padding-block:9px}
+ .sample{padding:7px 12px;margin-bottom:11px}
+ .sample .text{min-height:30px}
+ header{margin-bottom:14px}
+ .withWork .focusCard{min-height:220px;padding:18px}
+ .overview{border-radius:17px}
+ .withWork .heroInfo{width:100%}
+ .withWork h2,.withWork .heroDeadline,.withWork p{max-width:69%}
+ .withWork .bird{width:42%;right:-5%;max-width:190px}
+ .withWork h2{font-size:23px;margin:8px 0}
+ .withWork .heroDeadline{font-size:12px;gap:4px 7px}
+ .withWork p{font-size:12px;line-height:1.65;margin-bottom:11px}
+ .withWork .actions{align-items:center;flex-direction:row;gap:10px}
+ .withWork .actions .primary{min-height:38px;padding:8px 12px}
+ .withWork .actions .text{font-size:12px}
+ .digest{border-radius:0 0 17px 17px;padding:6px}
+ .digest button{gap:5px;font-size:12px;min-height:45px}
+ .digest button b{font-size:19px}
+ .digest button svg{display:none}
+ .agenda .sectionTitle{min-height:29px;margin-bottom:8px}
+ .budgetPanel{padding:8px 9px;font-size:12px}
+ .timeChips{gap:4px}
+ .timeChips button{min-height:35px;font-size:12px;padding:5px 8px}
+ .agenda .slot{gap:9px}
+ .agenda .slot .num{width:26px;height:26px;border-radius:8px;font-size:12px}
+ .slot .allocation{min-width:68px}
+ .slot .grow small,.slot .allocation small{font-size:11px;line-height:1.6}
+ .slot>span.allocation{font-size:12px}
+ .quick{gap:13px}
+ .quickMain{grid-template-columns:1fr;gap:9px}
+ .quickMinor{gap:8px}
+ .quickMinor input{padding:8px}
+ .quickMain input,.quickMinor input,.captureBox textarea,.schoolSearch input{font-size:16px}
+ .quick footer small{font-size:11px;max-width:47%}
+ .captureTools{gap:4px;font-size:11px}
+ .captureBox textarea::placeholder{font-size:13px}
+ .scanRow .toggleLine{font-size:12px}
+ .quick .addManual{padding-block:13px 7px}
+ .scanRow label{font-size:12px}
+ .importTabs:has(+.quick){display:grid;grid-template-columns:repeat(4,auto);gap:6px;justify-content:space-between}
+}
+@media(max-width:380px){
+ .withWork .focusCard{padding:15px}
+ .withWork .actions{gap:7px}
+ .withWork .actions .primary{padding:7px 9px}
+ .digest button{font-size:11px;gap:4px}
+ .digest button b{font-size:18px}
+ .budgetPanel .spread>span{font-size:11px}
+ .timeChips button{font-size:11px;padding:4px 7px}
+ .timeChips{flex-grow:1}
+ .timeChips button{flex:1}
+ .agenda .slot .num{width:22px;height:22px}
+ .introCopy h1{font-size:19px}
+ .importTabs:has(+.quick){display:flex;flex-wrap:wrap}
+}
+
+.shareChoice{display:flex;align-items:center;gap:15px}
+.shareChoice select{flex:1}
+.shareBtn{min-height:43px}
+.sharedRows .previewItem{gap:12px}
+.sharedRows input{height:20px;width:20px}
+.sharedRows b{font-size:15px}
+.sharedRows small{margin-top:3px}
+.sharedRows .already{color:var(--teal)}
+.receive{padding:30px;width:min(560px,100%);margin:auto;display:flex;flex-direction:column;gap:17px;box-shadow:0 22px 80px #2549350d}
+.receive .brand{margin:0;display:flex;align-items:center;font-size:22px}
+.receive .brand svg{width:34px;height:34px}
+.receive h1{font-size:24px}
+.receive footer{gap:20px;bottom:0;padding:14px 0}
+.receivePage{display:grid}
+.withWork p,.scanPrivacy small,.introCopy p{text-wrap:pretty}
+ .scanRow input,.scanRow textarea{scroll-margin-block:85px}
+ .quick .scanRows{overflow-wrap:anywhere}
+ .inapp-banner__url{max-height:105px;overflow:auto}
+ @media(max-width:640px){.intro .bird{width:41%}.toast{max-width:88vw}.quick footer{padding-bottom:max(10px,env(safe-area-inset-bottom))}}
+.timeChips button{white-space:nowrap}
+@media(max-width:640px){
+ .receivePage{display:block;padding:0}
+ .receive{padding:22px 19px;border:none;box-shadow:none}
+ .receive h1{font-size:21px}
+ .receive footer{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+ .shareBtn{padding-inline:10px}
+ .shareBtn svg{display:none}
+ .filters:has(.shareBtn) select{min-width:0;font-size:12px;padding:8px}
+}
+@media(max-width:380px){
+ .budgetPanel .spread{display:block}
+ .budgetPanel .spread>span{font-size:12px}
+ .timeChips{margin-top:6px}
+ .timeChips button{font-size:12px;padding:5px}
+ .deadlines .sectionTitle{gap:6px}
+ .deadlines .actions{gap:8px}
+ .deadlines .text{font-size:12px}
+ .deadlines .text>svg{width:13px}
+}
+
+.loadLegend,.loadLegend span{display:flex;align-items:center;gap:6px}
+.loadLegend{flex-wrap:wrap;gap:7px 16px;color:#526b65;font-size:12px;margin:0 0 14px}
+.loadLegend i{border-radius:4px;width:13px;height:13px;box-shadow:inset 0 0 0 1px #152e2419}
+.lightLoad{background:#e6f5eb}
+.mediumLoad{background:#fff1d0}
+.heavyLoad{background:#ffdfd6}
+.calcell.picked{box-shadow:inset 0 0 0 2.5px #226f62}
+.loadNote{font-size:13px}
+.webReminders>p:first-child,.webReminders>b,.webReminders>.leads,.webReminders>small{order:-2}
+.webReminders .calendarExport{order:-1}
+.webReminders .calendarExport b{color:var(--primary)}
+@media(max-width:640px){
+ .loadLegend{gap:6px 13px;font-size:11.5px}
+ .loadLegend span:first-child{width:100%}
+ .loadLegend i{width:11px;height:11px}
+}
