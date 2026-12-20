@@ -1,9 +1,9 @@
-// The build replaces both placeholders. Only same-origin, preselected shell files are cached.
+// Only same-origin, preselected shell files are cached.
 const root=self.registration.scope
 const prefix='Duebird-web:'+root+':'
-const cacheName=prefix+'9592b0f95b857b2e76-v2'
-const paths=["index.html","style.css","app.js","inapp-banner.js","font.woff2","pdf.min.mjs","pdf.worker.min.mjs","site.webmanifest","icon16.png","icon32.png","icon48.png","icon128.png","icon180.png","icon192.png","icon512.png"].map(path=>new URL(path,root).href)
-const page=new URL('index.html',root).href
+const cacheName=prefix+'9592b0f95b857b2e76-v3'
+const paths=["","style.css","app.js","inapp-banner.js","font.woff2","pdf.min.mjs","pdf.worker.min.mjs","site.webmanifest","icon16.png","icon32.png","icon48.png","icon128.png","icon180.png","icon192.png","icon512.png"].map(path=>new URL(path,root).href)
+const indexPage=new URL('index.html',root).href
 self.addEventListener('install',event=>{
  event.waitUntil(caches.open(cacheName).then(cache=>cache.addAll(paths.map(url=>new Request(url,{cache:'reload',credentials:'omit',redirect:'follow'})))).then(()=>self.skipWaiting()))
 })
@@ -22,7 +22,7 @@ self.addEventListener('fetch',event=>{
  const isNav=req.mode==='navigate'
  const cleanUrl=new URL(url.href)
  cleanUrl.search=''
- const key=(isNav&&(cleanUrl.href===root||cleanUrl.href===page))||url.href===root?page:url.href
+ const key=(isNav&&(cleanUrl.href===root||cleanUrl.href===indexPage))||url.href===root||url.href===indexPage?root:url.href
  if(!paths.includes(key))return
  event.respondWith((async()=>{
   const cache=await caches.open(cacheName)
